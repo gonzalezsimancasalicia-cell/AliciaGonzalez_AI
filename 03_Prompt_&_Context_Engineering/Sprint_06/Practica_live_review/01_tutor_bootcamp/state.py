@@ -40,6 +40,20 @@ def ultimos_n(state: dict, n: int) -> list[dict]:
 
 
 def actualizar_perfil_desde_mensaje(state: dict, mensaje: str) -> None:
+    msg=mensaje.lower()
+    profile=state.setdefault("user_profile", {})
+
+    if "me llamo" in msg:
+        resto=mensaje.lower().split("me llamo",1)[-1].strip().strip(".")
+        if resto:
+            profile["nombre"]=resto.split()[0].capitalize()
+    if "estudio" in msg or "estudiando" in msg:
+        for tema in ["matemáticas", "física", "química", "biología", "informática"]:
+            if tema in msg:
+                profile["tema"]=tema.title()
+                break
+        # Extraer nombre después de "me llamo"
+       
     """TODO: Fase 1 — extracción didáctica de nombre y tema (sin LLM).
 
     Entrada: state con user_profile, mensaje del usuario.
